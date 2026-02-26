@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import db from "@/data/db.json";
-import { Shield, UserCheck } from "lucide-react";
+import { Shield, UserCheck, Heart } from "lucide-react";
 
 const roles = [
   {
@@ -9,20 +9,14 @@ const roles = [
     icon: Shield,
     label: "管理者としてログイン",
     desc: "全機能にアクセス可能",
-    color: "from-blue-600 to-cyan-500",
-    border: "border-blue-200",
-    bg: "bg-blue-50",
-    text: "text-blue-700",
+    gradient: "from-[var(--color-primary)] to-[var(--color-primary-dark)]",
   },
   {
     staff: db.staff[1],
     icon: UserCheck,
     label: "職員としてログイン",
     desc: "日報入力・スケジュール確認",
-    color: "from-emerald-500 to-teal-500",
-    border: "border-emerald-200",
-    bg: "bg-emerald-50",
-    text: "text-emerald-700",
+    gradient: "from-[var(--color-secondary)] to-[var(--color-secondary-light)]",
   },
 ];
 
@@ -35,40 +29,54 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div
+      className="min-h-screen flex items-center justify-center p-4"
+      style={{
+        background: "linear-gradient(135deg, var(--color-background) 0%, var(--color-info-bg) 50%, var(--color-success-bg) 100%)",
+      }}
+    >
       <div className="w-full max-w-md animate-fadeIn">
-        {/* Logo */}
+        {/* Logo — neumorphic */}
         <div className="text-center mb-10">
-          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-200">
-            <span className="text-white text-3xl font-bold">T</span>
+          <div
+            className="w-20 h-20 rounded-[var(--radius-xl)] bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] flex items-center justify-center mx-auto mb-5"
+            style={{ boxShadow: "0 12px 32px rgba(8, 145, 178, 0.3)" }}
+          >
+            <Heart size={36} className="text-white" fill="white" />
           </div>
-          <h1 className="text-3xl font-bold text-slate-900">
+          <h1
+            className="text-3xl font-bold text-[var(--color-text-primary)]"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
             トリニティ業務ポータル
           </h1>
-          <p className="text-slate-500 mt-2">
+          <p className="text-[var(--color-text-secondary)] mt-2 text-base">
             福祉事業所向け業務管理システム
           </p>
         </div>
 
-        {/* Role selection */}
+        {/* Role selection — neumorphic cards */}
         <div className="space-y-4">
           {roles.map((r) => (
             <button
               key={r.staff.id}
               onClick={() => handleLogin(r.staff)}
-              className={`w-full flex items-center gap-4 p-5 bg-white rounded-2xl border-2 ${r.border} hover:shadow-md transition active:scale-[0.98] cursor-pointer text-left`}
+              className="card-neu w-full flex items-center gap-4 p-5 text-left cursor-pointer group"
             >
               <div
-                className={`w-14 h-14 rounded-xl bg-gradient-to-br ${r.color} flex items-center justify-center shrink-0`}
+                className={`w-14 h-14 rounded-[var(--radius-md)] bg-gradient-to-br ${r.gradient} flex items-center justify-center shrink-0 shadow-md group-hover:shadow-lg transition-shadow duration-200`}
               >
                 <r.icon size={26} className="text-white" />
               </div>
               <div className="flex-1">
-                <p className="font-bold text-slate-900 text-base">
+                <p
+                  className="font-bold text-[var(--color-text-primary)] text-base"
+                  style={{ fontFamily: "var(--font-heading)" }}
+                >
                   {r.label}
                 </p>
-                <p className="text-sm text-slate-500">{r.desc}</p>
-                <p className={`text-sm font-medium ${r.text} mt-1`}>
+                <p className="text-sm text-[var(--color-text-secondary)]">{r.desc}</p>
+                <p className="text-sm font-medium text-[var(--color-primary)] mt-1">
                   {r.staff.name}（{r.staff.position}）
                 </p>
               </div>
@@ -76,7 +84,7 @@ export default function LoginPage() {
           ))}
         </div>
 
-        <p className="text-center text-xs text-slate-400 mt-8">
+        <p className="text-center text-xs text-[var(--color-text-tertiary)] mt-8">
           デモ版 — ワンクリックでログインできます
         </p>
       </div>

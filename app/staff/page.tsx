@@ -36,24 +36,24 @@ export default function StaffPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-              <Shield size={24} className="text-blue-600" />
+            <h1 className="text-2xl font-bold text-[var(--color-text-primary)] flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
+              <Shield size={24} className="text-[var(--color-primary)]" />
               職員管理
             </h1>
-            <p className="text-slate-500">
+            <p className="text-[var(--color-text-secondary)]">
               登録職員: {db.staff.length}名
             </p>
           </div>
         </div>
 
         {/* Admin Notice */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 flex items-start gap-3">
-          <Lock size={18} className="text-blue-600 mt-0.5 shrink-0" />
+        <div className="bg-[var(--color-info-bg)] border border-[var(--color-primary-light)] rounded-[var(--radius-lg)] p-4 mb-6 flex items-start gap-3">
+          <Lock size={18} className="text-[var(--color-primary)] mt-0.5 shrink-0" />
           <div>
-            <p className="text-sm font-medium text-blue-800">
+            <p className="text-sm font-medium text-[var(--color-primary-dark)]">
               管理者専用ページ
             </p>
-            <p className="text-xs text-blue-600">
+            <p className="text-xs text-[var(--color-primary)]">
               このページはサービス管理責任者のみアクセス可能です
             </p>
           </div>
@@ -68,47 +68,47 @@ export default function StaffPage() {
             return (
               <div
                 key={s.id}
-                className={`bg-white rounded-xl border p-5 ${
-                  isAdmin ? "border-blue-200" : "border-slate-200"
+                className={`bg-[var(--color-surface)] rounded-[var(--radius-lg)] border p-5 ${
+                  isAdmin ? "border-[var(--color-primary-light)]" : "border-[var(--color-border)]"
                 }`}
               >
                 <div className="flex items-center gap-4">
                   <div
                     className={`w-14 h-14 rounded-full flex items-center justify-center text-lg font-bold shrink-0 ${
                       isAdmin
-                        ? "bg-blue-100 text-blue-700"
-                        : "bg-slate-100 text-slate-700"
+                        ? "bg-gradient-to-br from-[var(--color-primary-light)] to-[var(--color-secondary-light)] text-white"
+                        : "bg-[var(--color-background)] text-[var(--color-text-secondary)]"
                     }`}
                   >
                     {s.name[0]}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <p className="text-lg font-bold text-slate-900">
+                      <p className="text-lg font-bold text-[var(--color-text-primary)]">
                         {s.name}
                       </p>
                       <span
                         className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                           isAdmin
-                            ? "bg-blue-100 text-blue-700"
-                            : "bg-slate-100 text-slate-600"
+                            ? "bg-[var(--color-info-bg)] text-[var(--color-primary)]"
+                            : "bg-[var(--color-background)] text-[var(--color-text-secondary)]"
                         }`}
                       >
                         {s.role}
                       </span>
                     </div>
-                    <p className="text-sm text-slate-500">{s.position}</p>
+                    <p className="text-sm text-[var(--color-text-secondary)]">{s.position}</p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-slate-100">
+                <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-[var(--color-border)]">
                   <div className="flex items-center gap-2">
-                    <Mail size={14} className="text-slate-400" />
-                    <span className="text-sm text-slate-600">{s.email}</span>
+                    <Mail size={14} className="text-[var(--color-text-tertiary)]" />
+                    <span className="text-sm text-[var(--color-text-secondary)]">{s.email}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <FileText size={14} className="text-slate-400" />
-                    <span className="text-sm text-slate-600">
+                    <FileText size={14} className="text-[var(--color-text-tertiary)]" />
+                    <span className="text-sm text-[var(--color-text-secondary)]">
                       日報作成: {reportCount}件
                     </span>
                   </div>

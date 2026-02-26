@@ -10,6 +10,7 @@ import {
   UserCog,
   LogOut,
   ClipboardList,
+  Heart,
 } from "lucide-react";
 
 const navItems = [
@@ -39,18 +40,18 @@ export default function Sidebar() {
       : navItems.filter((n) => n.href !== "/staff");
 
   return (
-    <aside className="w-64 h-screen bg-white border-r border-slate-200 flex flex-col sticky top-0">
-      {/* Logo */}
-      <div className="p-5 border-b border-slate-100">
+    <aside className="w-64 h-screen bg-white/80 backdrop-blur-xl border-r border-[var(--color-border)] flex flex-col sticky top-0">
+      {/* Logo — neumorphic brand */}
+      <div className="p-5 border-b border-[var(--color-border)]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center">
-            <span className="text-white text-sm font-bold">T</span>
+          <div className="w-11 h-11 rounded-[var(--radius-md)] bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] flex items-center justify-center shadow-[0_4px_12px_rgba(8,145,178,0.3)]">
+            <Heart size={20} className="text-white" fill="white" />
           </div>
           <div>
-            <h1 className="font-bold text-slate-900 text-sm leading-tight">
+            <h1 className="font-bold text-[var(--color-text-primary)] text-sm leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
               トリニティ
             </h1>
-            <p className="text-xs text-slate-400">業務ポータル</p>
+            <p className="text-xs text-[var(--color-text-tertiary)]">業務ポータル</p>
           </div>
         </div>
       </div>
@@ -63,10 +64,10 @@ export default function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-[15px] transition ${
+              className={`flex items-center gap-3 px-4 py-3 rounded-[var(--radius-md)] text-[15px] transition-all duration-200 ${
                 active
-                  ? "bg-blue-50 text-blue-700 font-semibold shadow-sm"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-[var(--color-info-bg)] text-[var(--color-primary-dark)] font-semibold shadow-[var(--shadow-card)] border border-[var(--color-border-strong)]"
+                  : "text-[var(--color-text-secondary)] hover:bg-[var(--color-info-bg)] hover:text-[var(--color-primary)]"
               }`}
             >
               <item.icon size={20} />
@@ -77,21 +78,21 @@ export default function Sidebar() {
       </nav>
 
       {/* User info */}
-      <div className="p-4 border-t border-slate-100">
+      <div className="p-4 border-t border-[var(--color-border)]">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center text-sm font-bold text-blue-700">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[var(--color-primary-light)] to-[var(--color-secondary-light)] flex items-center justify-center text-sm font-bold text-white shadow-sm">
             {user.name?.[0] || "?"}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-slate-900 truncate">
+            <p className="text-sm font-semibold text-[var(--color-text-primary)] truncate">
               {user.name || "ゲスト"}
             </p>
-            <p className="text-xs text-slate-400">{user.position || ""}</p>
+            <p className="text-xs text-[var(--color-text-tertiary)]">{user.position || ""}</p>
           </div>
         </div>
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 text-sm text-slate-500 hover:text-red-600 transition w-full px-2 py-2 rounded-lg hover:bg-red-50 cursor-pointer"
+          className="flex items-center gap-2 text-sm text-[var(--color-text-tertiary)] hover:text-[var(--color-error)] transition-all duration-200 w-full px-2 py-2 rounded-[var(--radius-sm)] hover:bg-[var(--color-error-bg)] cursor-pointer"
         >
           <LogOut size={16} />
           ログアウト

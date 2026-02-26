@@ -19,7 +19,7 @@ const typeConfig: Record<
 > = {
   work: {
     label: "作業",
-    color: "bg-blue-100 text-blue-700 border-blue-200",
+    color: "bg-[var(--color-info-bg)] text-[var(--color-primary)] border-[var(--color-primary)]",
     icon: Briefcase,
   },
   routine: {
@@ -29,17 +29,17 @@ const typeConfig: Record<
   },
   break: {
     label: "休憩",
-    color: "bg-emerald-100 text-emerald-700 border-emerald-200",
+    color: "bg-[var(--color-success-bg)] text-[var(--color-secondary)] border-[var(--color-secondary)]",
     icon: Coffee,
   },
   training: {
     label: "研修",
-    color: "bg-purple-100 text-purple-700 border-purple-200",
+    color: "bg-purple-50 text-purple-700 border-purple-200",
     icon: BookOpen,
   },
   meeting: {
     label: "面談",
-    color: "bg-amber-100 text-amber-700 border-amber-200",
+    color: "bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning)]",
     icon: Users,
   },
 };
@@ -63,22 +63,22 @@ export default function SchedulePage() {
       <div className="max-w-3xl mx-auto animate-fadeIn">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">スケジュール</h1>
-          <p className="text-slate-500">事業所の日次スケジュール</p>
+          <h1 className="text-2xl font-bold text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-heading)" }}>スケジュール</h1>
+          <p className="text-[var(--color-text-secondary)]">事業所の日次スケジュール</p>
         </div>
 
         {/* Date Navigation */}
-        <div className="flex items-center justify-between bg-white rounded-xl border border-slate-200 p-3 mb-6">
+        <div className="flex items-center justify-between card-neu p-3 mb-6">
           <button
             onClick={() => currentIdx > 0 && setSelectedDate(dates[currentIdx - 1])}
             disabled={currentIdx <= 0}
-            className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-slate-100 transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+            className="w-10 h-10 rounded-[var(--radius-lg)] flex items-center justify-center hover:bg-[var(--color-border)] transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            <ChevronLeft size={20} className="text-slate-600" />
+            <ChevronLeft size={20} className="text-[var(--color-text-secondary)]" />
           </button>
           <div className="text-center">
-            <p className="text-lg font-bold text-slate-900">{dayLabel}</p>
-            <p className="text-sm text-slate-400">
+            <p className="text-lg font-bold text-[var(--color-text-primary)]">{dayLabel}</p>
+            <p className="text-sm text-[var(--color-text-tertiary)]">
               {daySchedule.length}件のスケジュール
             </p>
           </div>
@@ -88,15 +88,15 @@ export default function SchedulePage() {
               setSelectedDate(dates[currentIdx + 1])
             }
             disabled={currentIdx >= dates.length - 1}
-            className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-slate-100 transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+            className="w-10 h-10 rounded-[var(--radius-lg)] flex items-center justify-center hover:bg-[var(--color-border)] transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            <ChevronRight size={20} className="text-slate-600" />
+            <ChevronRight size={20} className="text-[var(--color-text-secondary)]" />
           </button>
         </div>
 
         {/* Schedule Timeline */}
         {daySchedule.length === 0 ? (
-          <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-400">
+          <div className="card-neu p-8 text-center text-[var(--color-text-tertiary)]">
             <Clock size={32} className="mx-auto mb-2 opacity-50" />
             <p className="text-sm">この日のスケジュールはありません</p>
           </div>
@@ -112,24 +112,24 @@ export default function SchedulePage() {
               return (
                 <div
                   key={s.id}
-                  className={`bg-white rounded-xl border p-4 flex items-start gap-4 ${
+                  className={`bg-[var(--color-surface)] rounded-[var(--radius-lg)] border p-4 flex items-start gap-4 ${
                     s.type === "break"
-                      ? "border-emerald-100 bg-emerald-50/30"
-                      : "border-slate-200"
+                      ? "border-[var(--color-secondary)] bg-[var(--color-success-bg)]"
+                      : "border-[var(--color-border)]"
                   }`}
                 >
                   {/* Time */}
                   <div className="text-center shrink-0 w-20">
-                    <p className="text-base font-bold text-slate-900 font-mono">
+                    <p className="text-base font-bold text-[var(--color-text-primary)] font-mono">
                       {s.time}
                     </p>
-                    <p className="text-xs text-slate-400 font-mono">
+                    <p className="text-xs text-[var(--color-text-tertiary)] font-mono">
                       〜{s.endTime}
                     </p>
                   </div>
 
                   {/* Divider */}
-                  <div className="w-px h-12 bg-slate-200 shrink-0" />
+                  <div className="w-px h-12 bg-[var(--color-border)] shrink-0" />
 
                   {/* Content */}
                   <div className="flex-1">
@@ -141,11 +141,11 @@ export default function SchedulePage() {
                         {config.label}
                       </span>
                     </div>
-                    <p className="text-base font-medium text-slate-900">
+                    <p className="text-base font-medium text-[var(--color-text-primary)]">
                       {s.title}
                     </p>
                     {staff && (
-                      <p className="text-sm text-slate-500 mt-1">
+                      <p className="text-sm text-[var(--color-text-secondary)] mt-1">
                         担当: {staff.name}
                       </p>
                     )}
@@ -157,8 +157,8 @@ export default function SchedulePage() {
         )}
 
         {/* Date Quick Select */}
-        <div className="mt-6 bg-white rounded-xl border border-slate-200 p-4">
-          <p className="text-sm font-bold text-slate-700 mb-3">日付を選択</p>
+        <div className="mt-6 card-neu p-4">
+          <p className="text-sm font-bold text-[var(--color-text-secondary)] mb-3">日付を選択</p>
           <div className="flex flex-wrap gap-2">
             {dates.map((date) => {
               const dd = new Date(date);
@@ -166,10 +166,10 @@ export default function SchedulePage() {
                 <button
                   key={date}
                   onClick={() => setSelectedDate(date)}
-                  className={`px-4 py-2 rounded-xl text-sm font-medium transition cursor-pointer ${
+                  className={`px-4 py-2 rounded-[var(--radius-lg)] text-sm font-medium transition cursor-pointer ${
                     date === selectedDate
-                      ? "bg-blue-600 text-white"
-                      : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                      ? "bg-[var(--color-primary)] text-white"
+                      : "bg-[var(--color-background)] text-[var(--color-text-secondary)] hover:bg-[var(--color-border)]"
                   }`}
                 >
                   {dd.getMonth() + 1}/{dd.getDate()}（
