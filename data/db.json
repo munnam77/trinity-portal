@@ -1,0 +1,116 @@
+{
+  "facility": {
+    "name": "トリニティ就労支援事業所",
+    "type": "就労継続支援A型",
+    "address": "大阪府大阪市中央区本町3-2-8",
+    "phone": "06-1234-5678"
+  },
+  "staff": [
+    { "id": "s1", "name": "田中 美咲", "role": "管理者", "position": "サービス管理責任者", "email": "tanaka@trinity.jp" },
+    { "id": "s2", "name": "佐藤 健太", "role": "職員", "position": "生活支援員", "email": "sato@trinity.jp" },
+    { "id": "s3", "name": "鈴木 あゆみ", "role": "職員", "position": "職業指導員", "email": "suzuki@trinity.jp" },
+    { "id": "s4", "name": "山田 裕也", "role": "職員", "position": "就労支援員", "email": "yamada@trinity.jp" },
+    { "id": "s5", "name": "高橋 真由", "role": "職員", "position": "生活支援員", "email": "takahashi@trinity.jp" }
+  ],
+  "clients": [
+    { "id": "c1", "name": "伊藤 大輝", "age": 28, "gender": "男性", "disability": "知的障害", "supportLevel": "区分3", "startDate": "2025-04-01", "guardian": "伊藤 花子", "guardianPhone": "090-1111-2222", "notes": "コミュニケーションが得意。軽作業を中心に支援" },
+    { "id": "c2", "name": "渡辺 さくら", "age": 24, "gender": "女性", "disability": "精神障害", "supportLevel": "区分2", "startDate": "2025-06-15", "guardian": "渡辺 太郎", "guardianPhone": "090-2222-3333", "notes": "体調の波があり、午前中は調子が良い傾向" },
+    { "id": "c3", "name": "小林 翔太", "age": 32, "gender": "男性", "disability": "発達障害", "supportLevel": "区分3", "startDate": "2024-10-01", "guardian": "小林 恵子", "guardianPhone": "090-3333-4444", "notes": "PC作業が得意。データ入力業務で高い成果" },
+    { "id": "c4", "name": "加藤 美月", "age": 21, "gender": "女性", "disability": "知的障害", "supportLevel": "区分4", "startDate": "2025-09-01", "guardian": "加藤 一郎", "guardianPhone": "090-4444-5555", "notes": "手先が器用。手工芸作業で集中力を発揮" },
+    { "id": "c5", "name": "吉田 拓海", "age": 35, "gender": "男性", "disability": "身体障害", "supportLevel": "区分2", "startDate": "2025-01-10", "guardian": "", "guardianPhone": "", "notes": "車椅子利用。事務作業を中心に自立度が高い" },
+    { "id": "c6", "name": "松本 ひなた", "age": 26, "gender": "女性", "disability": "精神障害", "supportLevel": "区分3", "startDate": "2025-03-20", "guardian": "松本 明", "guardianPhone": "090-5555-6666", "notes": "対人緊張あり。少人数の環境で安定して作業可能" },
+    { "id": "c7", "name": "中村 蓮", "age": 29, "gender": "男性", "disability": "発達障害", "supportLevel": "区分2", "startDate": "2024-08-01", "guardian": "中村 幸子", "guardianPhone": "090-6666-7777", "notes": "ルーティン作業が得意。スケジュール変更に配慮が必要" },
+    { "id": "c8", "name": "井上 彩花", "age": 23, "gender": "女性", "disability": "知的障害", "supportLevel": "区分3", "startDate": "2025-11-01", "guardian": "井上 正", "guardianPhone": "090-7777-8888", "notes": "明るい性格。接客練習に前向き" }
+  ],
+  "dailyReports": [
+    {
+      "id": "dr1",
+      "date": "2026-02-26",
+      "staffId": "s2",
+      "clientId": "c1",
+      "arrival": "09:00",
+      "departure": "15:30",
+      "mood": "good",
+      "activity": "軽作業（封入作業）",
+      "content": "午前中は封入作業に集中して取り組み、目標数の120%を達成。午後は少し疲れが見られたが、休憩後に回復。他の利用者との会話も積極的だった。",
+      "health": "良好",
+      "lunch": true,
+      "notes": "来週から新しい作業（ラベル貼り）にも挑戦予定"
+    },
+    {
+      "id": "dr2",
+      "date": "2026-02-26",
+      "staffId": "s3",
+      "clientId": "c2",
+      "arrival": "10:00",
+      "departure": "14:00",
+      "mood": "fair",
+      "activity": "PC作業（データ入力）",
+      "content": "午前中は調子が良く、データ入力を30件処理。午後は少し表情が暗くなり、14時に早退。体調確認済み、明日は通常通り来所予定。",
+      "health": "やや不調",
+      "lunch": true,
+      "notes": "午後の体調変化に注意。主治医の通院日が来週水曜"
+    },
+    {
+      "id": "dr3",
+      "date": "2026-02-26",
+      "staffId": "s4",
+      "clientId": "c3",
+      "arrival": "09:00",
+      "departure": "16:00",
+      "mood": "good",
+      "activity": "PC作業（Excel集計）",
+      "content": "Excel集計作業を正確に完了。新しいマクロの使い方も理解が早い。午後は他の利用者にPC操作を教える場面もあり、リーダーシップを発揮。",
+      "health": "良好",
+      "lunch": true,
+      "notes": "来月から外部企業のデータ入力業務にチャレンジ予定"
+    },
+    {
+      "id": "dr4",
+      "date": "2026-02-25",
+      "staffId": "s2",
+      "clientId": "c4",
+      "arrival": "09:30",
+      "departure": "15:00",
+      "mood": "good",
+      "activity": "手工芸（ビーズアクセサリー）",
+      "content": "ビーズアクセサリーの制作に集中。配色のセンスが良く、販売用の商品として十分なクオリティ。3つ完成。",
+      "health": "良好",
+      "lunch": true,
+      "notes": "マルシェ出品に向けて在庫を増やしたい"
+    },
+    {
+      "id": "dr5",
+      "date": "2026-02-25",
+      "staffId": "s3",
+      "clientId": "c5",
+      "arrival": "09:00",
+      "departure": "16:00",
+      "mood": "good",
+      "activity": "事務作業（書類整理・電話対応）",
+      "content": "書類整理を効率よく完了。午後は電話対応の練習を実施し、スムーズに対応できた。自立度の高さが際立つ。",
+      "health": "良好",
+      "lunch": true,
+      "notes": "一般就労に向けた面接練習を来週から開始"
+    }
+  ],
+  "schedule": [
+    { "id": "sch1", "date": "2026-02-26", "time": "09:00", "endTime": "09:30", "title": "朝礼・健康チェック", "type": "routine", "staffId": "s1" },
+    { "id": "sch2", "date": "2026-02-26", "time": "09:30", "endTime": "12:00", "title": "午前作業（軽作業・PC作業）", "type": "work", "staffId": "s2" },
+    { "id": "sch3", "date": "2026-02-26", "time": "12:00", "endTime": "13:00", "title": "昼食・休憩", "type": "break", "staffId": "" },
+    { "id": "sch4", "date": "2026-02-26", "time": "13:00", "endTime": "15:00", "title": "午後作業（手工芸・事務作業）", "type": "work", "staffId": "s3" },
+    { "id": "sch5", "date": "2026-02-26", "time": "15:00", "endTime": "15:30", "title": "振り返り・清掃", "type": "routine", "staffId": "s4" },
+    { "id": "sch6", "date": "2026-02-26", "time": "15:30", "endTime": "16:00", "title": "日報入力・終礼", "type": "routine", "staffId": "s1" },
+    { "id": "sch7", "date": "2026-02-27", "time": "09:00", "endTime": "09:30", "title": "朝礼・健康チェック", "type": "routine", "staffId": "s1" },
+    { "id": "sch8", "date": "2026-02-27", "time": "10:00", "endTime": "11:00", "title": "ビジネスマナー講座", "type": "training", "staffId": "s3" },
+    { "id": "sch9", "date": "2026-02-27", "time": "14:00", "endTime": "15:00", "title": "個別面談（小林翔太）", "type": "meeting", "staffId": "s4" }
+  ],
+  "meetings": [
+    { "id": "m1", "date": "2026-02-28", "time": "10:00", "endTime": "11:00", "title": "保護者面談（伊藤様）", "type": "guardian", "clientId": "c1", "staffId": "s1", "location": "相談室" },
+    { "id": "m2", "date": "2026-03-03", "time": "14:00", "endTime": "15:00", "title": "職員会議（月次）", "type": "staff", "clientId": "", "staffId": "", "location": "会議室" },
+    { "id": "m3", "date": "2026-03-05", "time": "10:00", "endTime": "11:30", "title": "個別支援計画見直し（渡辺さくら）", "type": "planning", "clientId": "c2", "staffId": "s3", "location": "相談室" },
+    { "id": "m4", "date": "2026-03-07", "time": "13:00", "endTime": "14:00", "title": "保護者面談（加藤様）", "type": "guardian", "clientId": "c4", "staffId": "s1", "location": "相談室" },
+    { "id": "m5", "date": "2026-03-10", "time": "09:00", "endTime": "10:00", "title": "外部企業打ち合わせ（データ入力業務）", "type": "external", "clientId": "", "staffId": "s1", "location": "オンライン" },
+    { "id": "m6", "date": "2026-03-12", "time": "15:00", "endTime": "16:00", "title": "個別支援計画見直し（中村蓮）", "type": "planning", "clientId": "c7", "staffId": "s4", "location": "相談室" }
+  ]
+}
